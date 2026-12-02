@@ -582,6 +582,17 @@ entries:
     version: 1.0.0
   nl-portal-frontend:
   - apiVersion: v2
+    appVersion: 4.0.0
+    created: "2026-12-02T13:05:14.412891279Z"
+    description: Nl Portal frontend Helm chart to be used in Kubernetes clusters.
+    digest: b6c420674e495e504bcc92823a540f417994228b5875038542c8146de280b05f
+    kubeVersion: '>=1.23.0'
+    name: nl-portal-frontend
+    type: application
+    urls:
+    - https://github.com/nl-portal/helm-charts/releases/download/nl-portal-frontend-4.0.0/nl-portal-frontend-4.0.0.tgz
+    version: 4.0.0
+  - apiVersion: v2
     appVersion: 3.1.4
     created: "2026-11-25T08:25:56.372146274Z"
     description: Nl Portal frontend Helm chart to be used in Kubernetes clusters.
@@ -715,4 +726,4 @@ entries:
     urls:
     - https://github.com/nl-portal/helm-charts/releases/download/nl-portal-frontend-0.1.1/nl-portal-frontend-0.1.1.tgz
     version: 0.1.1
-generated: "2026-11-25T08:25:56.372224851Z"
+generated: "2026-12-02T13:05:14.412970138Z"

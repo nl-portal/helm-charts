@@ -67,13 +67,13 @@ Kubernetes: `>=1.23.0`
 | settings.app.notifyList | string | `""` | A comma separated list of NL Portal base URLs that should receive a Spring Actuator Restart request if Notify is enabled. |
 | settings.app.security.allowedKeyPrefixes | string | `nil` | Optional: comma-separated property key prefixes the panel reads, writes, deletes and serves. null: application default nl-portal.config.,nl-portal.frontend. An empty value is refused. |
 | settings.app.serverPrefix | string | `"/configuration"` | Used to customise the base path of the spring configuration server. Application base URL is used as the configuration server if not set. |
-| settings.app.serverToken | string | `""` | The token that should be used to authenticate configuration queries. Every NL Portal needs to have this value set for their Spring Cloud Configuration Client. |
+| settings.app.serverToken | string | `""` | The token that should be used to authenticate configuration queries. Every NL Portal needs to have this value set for their Spring Cloud Configuration Client. Required when the chart creates the Secret (no existingSecret or secretEnvVars). If using existingSecret, set via key: CONFIG_SERVER_TOKEN |
 | settings.auth.authorities | string | `""` | Optional: comma-separated authorities allowed to use the panel. Empty: application default ROLE_CONFIG_PANEL_ADMIN. |
 | settings.auth.authoritiesClaimExpression | string | `""` | Optional: SpEL claim expression for the user's roles. Empty: application default ['realm_access']['roles']. |
 | settings.auth.jwksURI | string | `""` | Required: JSON Web Key Set (JWKS) URI for validating tokens |
-| settings.database.password | string | `""` | If using extraSecretEnvVars, set via name: DATABASE_PASSWORD |
+| settings.database.password | string | `""` | If using secretEnvVars, set via name: DATABASE_PASSWORD |
 | settings.database.url | string | `""` | Required: JDBC-style URL to a Postgres database, e.g. jdbc:postgresql://localhost:5432/nl-portal |
-| settings.database.username | string | `""` | If using extraSecretEnvVars, set via name: DATABASE_USERNAME |
+| settings.database.username | string | `""` | If using secretEnvVars, set via name: DATABASE_USERNAME |
 | startupProbe | object | `{"failureThreshold":90,"httpGet":{"path":"/management/health","port":"http"},"periodSeconds":10}` | Startup probe for container initialization checking |
 | tolerations | list | `[]` |  |
 

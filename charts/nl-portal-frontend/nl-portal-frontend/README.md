@@ -63,8 +63,10 @@ Kubernetes: `>=1.23.0`
 | serviceAccount.annotations | object | `{}` | Annotations to add to the service account |
 | serviceAccount.create | bool | `true` | Specifies whether a service account should be created |
 | serviceAccount.name | string | `""` | If not set and create is true, a name is generated using the fullname template |
-| settings | object | `{"backendUrl":"","oidc":{"autoIdleSessionLogout":true,"clientID":null,"idleTimeoutMinutes":15,"postLogoutRedirectUrl":null,"realm":null,"redirectUrl":null,"url":null}}` | Application Settings |
-| settings.backendUrl | string | `""` | Backend URL. Empty string = same URL as frontend (inferred from Ingress) |
+| settings | object | `{"backendProxy":{"enabled":false,"url":""},"backendUrl":"","oidc":{"autoIdleSessionLogout":true,"clientID":null,"idleTimeoutMinutes":15,"postLogoutRedirectUrl":null,"realm":null,"redirectUrl":null,"url":null}}` | Application Settings |
+| settings.backendProxy.enabled | bool | `false` | Proxy `/graphql` and `/api` from the frontend container to the backend. |
+| settings.backendProxy.url | string | `""` | Required when enabled: scheme, host and port of the backend service, no path (e.g. http://nl-portal-backend:80). |
+| settings.backendUrl | string | `""` | Backend URL. Empty string: relative `/graphql` and `/api`. These only reach the backend when the nl-portal-backend ingress serves the same host, or when backendProxy is enabled. |
 | settings.oidc | object | `{"autoIdleSessionLogout":true,"clientID":null,"idleTimeoutMinutes":15,"postLogoutRedirectUrl":null,"realm":null,"redirectUrl":null,"url":null}` | ------------------------------------------------------------------------- |
 | settings.oidc.autoIdleSessionLogout | bool | `true` | Enable automatic logout after idle timeout |
 | settings.oidc.clientID | string | `nil` | Required: OIDC Client ID for the frontend |

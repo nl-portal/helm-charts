@@ -214,6 +214,11 @@ settings:
         authoritiesClaimExpression: ""
         # -- Comma-separated authorities allowed to call actuator refresh/restart. Empty: application default ROLE_ACTUATOR.
         authorities: ""
+      headers:
+        # -- Optional: Content-Security-Policy for backend responses. Empty: no header.
+        contentSecurityPolicy: ""
+        # -- Optional: HSTS max-age in days. Empty: application default 365.
+        hstsMaxAgeInDays: ""
     features:
       configurationPanel:
         enabled: false
@@ -277,6 +282,17 @@ settings:
             rsin: ""
             # -- Required when url is set.
             documentTypeUrl: ""
+            # -- Optional: client certificate and trusted certificate. Values are resource locations (e.g. `file:/certs/client.pem`), mount the files with extraVolumes/extraVolumeMounts. Set key.certChain and key.key together.
+            # haalcentraal2, verificatie, payment.direct, dmn and openproduct only apply ssl when documentenapis or haalcentraalHr is enabled.
+            ssl:
+              key:
+                # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_OPENZAAK_SSL_KEY_KEY
+                key: ""
+                certChain: ""
+                # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_OPENZAAK_SSL_KEY_KEYPASSWORD
+                keyPassword: ""
+              # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_OPENZAAK_SSL_TRUSTEDCERTIFICATE
+              trustedCertificate: ""
           # -- Optional: only rendered when url is set
           dummydoc:
             url: ""
@@ -287,6 +303,16 @@ settings:
             rsin: ""
             # -- Required when url is set.
             documentTypeUrl: ""
+            # -- Optional: client certificate and trusted certificate, as resource locations (see documentenapis openzaak ssl).
+            ssl:
+              key:
+                # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_DUMMYDOC_SSL_KEY_KEY
+                key: ""
+                certChain: ""
+                # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_DUMMYDOC_SSL_KEY_KEYPASSWORD
+                keyPassword: ""
+              # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_DUMMYDOC_SSL_TRUSTEDCERTIFICATE
+              trustedCertificate: ""
 
     virusscan:
       clamav:
@@ -342,6 +368,16 @@ settings:
           username: ""
           # -- If using existingSecret, set via key: NLPORTAL_CONFIG_OPENPRODUCT_PROPERTIES_DMN_PASSWORD
           password: ""
+          # -- Optional: client certificate and trusted certificate, as resource locations (see documentenapis openzaak ssl).
+          ssl:
+            key:
+              # -- If using existingSecret, set via key: NLPORTAL_CONFIG_OPENPRODUCT_PROPERTIES_DMN_SSL_KEY_KEY
+              key: ""
+              certChain: ""
+              # -- If using existingSecret, set via key: NLPORTAL_CONFIG_OPENPRODUCT_PROPERTIES_DMN_SSL_KEY_KEYPASSWORD
+              keyPassword: ""
+            # -- If using existingSecret, set via key: NLPORTAL_CONFIG_OPENPRODUCT_PROPERTIES_DMN_SSL_TRUSTEDCERTIFICATE
+            trustedCertificate: ""
 
     haalcentraal2:
       enabled: false
@@ -354,6 +390,16 @@ settings:
         brpFields: ""
         # -- Optional: comma separated list of cities for which bewoning is shown
         allowedCitiesForBewoning: ""
+        # -- Optional: client certificate and trusted certificate, as resource locations (see documentenapis openzaak ssl).
+        ssl:
+          key:
+            # -- If using existingSecret, set via key: NLPORTAL_CONFIG_HAALCENTRAAL2_PROPERTIES_SSL_KEY_KEY
+            key: ""
+            certChain: ""
+            # -- If using existingSecret, set via key: NLPORTAL_CONFIG_HAALCENTRAAL2_PROPERTIES_SSL_KEY_KEYPASSWORD
+            keyPassword: ""
+          # -- If using existingSecret, set via key: NLPORTAL_CONFIG_HAALCENTRAAL2_PROPERTIES_SSL_TRUSTEDCERTIFICATE
+          trustedCertificate: ""
 
     haalcentraalHr:
       enabled: false
@@ -361,7 +407,8 @@ settings:
         url: ""
         # -- If using existingSecret, set via key: NLPORTAL_CONFIG_HAALCENTRAAL_HR_PROPERTIES_APIKEY
         apiKey: ""
-        # -- Optional: client certificate for HR. Set key.certChain and key.key together.
+        # -- Optional: client certificate for HR. Values are resource locations (e.g. `file:/certs/client.pem`),
+        # mount the files with extraVolumes/extraVolumeMounts. Set key.certChain and key.key together.
         ssl:
           key:
             # -- If using existingSecret, set via key: NLPORTAL_CONFIG_HAALCENTRAAL_HR_PROPERTIES_SSL_KEY_KEY
@@ -377,6 +424,12 @@ settings:
       properties:
         # -- URL of the objecttype that holds the taken in the Objecten API
         objectTypeUrl: ""
+
+    form:
+      properties:
+        # -- Optional: objecttype URL that fetched form definitions must have. Form is active when objectenapi is enabled.
+        # Empty: validation is skipped.
+        formDefinitionObjectTypeUrl: ""
 
     berichten:
       enabled: false
@@ -397,6 +450,16 @@ settings:
         templateIdEmail: ""
         # -- Optional: comma separated list of TELEFOONNUMMER, EMAIL, OVERIG
         typesNeedVerification: ""
+        # -- Optional: client certificate and trusted certificate, as resource locations (see documentenapis openzaak ssl).
+        ssl:
+          key:
+            # -- If using existingSecret, set via key: NLPORTAL_CONFIG_VERIFICATIE_PROPERTIES_SSL_KEY_KEY
+            key: ""
+            certChain: ""
+            # -- If using existingSecret, set via key: NLPORTAL_CONFIG_VERIFICATIE_PROPERTIES_SSL_KEY_KEYPASSWORD
+            keyPassword: ""
+          # -- If using existingSecret, set via key: NLPORTAL_CONFIG_VERIFICATIE_PROPERTIES_SSL_TRUSTEDCERTIFICATE
+          trustedCertificate: ""
 
     product:
       enabled: false
@@ -416,6 +479,16 @@ settings:
         username: ""
         # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DMN_PROPERTIES_PASSWORD
         password: ""
+        # -- Optional: client certificate and trusted certificate, as resource locations (see documentenapis openzaak ssl).
+        ssl:
+          key:
+            # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DMN_PROPERTIES_SSL_KEY_KEY
+            key: ""
+            certChain: ""
+            # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DMN_PROPERTIES_SSL_KEY_KEYPASSWORD
+            keyPassword: ""
+          # -- If using existingSecret, set via key: NLPORTAL_CONFIG_DMN_PROPERTIES_SSL_TRUSTEDCERTIFICATE
+          trustedCertificate: ""
 
     prefill:
       enabled: false
@@ -436,6 +509,16 @@ settings:
           # -- Optional
           customTemplateUrl: ""
           showResultPage: false
+          # -- Optional: client certificate and trusted certificate, as resource locations (see documentenapis openzaak ssl).
+          ssl:
+            key:
+              # -- If using existingSecret, set via key: NLPORTAL_CONFIG_PAYMENT_DIRECT_PROPERTIES_SSL_KEY_KEY
+              key: ""
+              certChain: ""
+              # -- If using existingSecret, set via key: NLPORTAL_CONFIG_PAYMENT_DIRECT_PROPERTIES_SSL_KEY_KEYPASSWORD
+              keyPassword: ""
+            # -- If using existingSecret, set via key: NLPORTAL_CONFIG_PAYMENT_DIRECT_PROPERTIES_SSL_TRUSTEDCERTIFICATE
+            trustedCertificate: ""
           # -- Optional: also accept payments started on NL Portal 3.x and finished after the upgrade (3.x amount rounding).
           # Turn it off again once those are finished; removed in NL Portal 5.0. NL Portal default: false
           acceptLegacyAmountRounding:

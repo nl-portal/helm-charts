@@ -147,5 +147,11 @@ settings:
   # API Endpoints
   # ---------------------------------------------------------------------------
   # Feature toggles, theme and BRP URLs moved to the nl-portal-backend chart (settings.frontend) in NL Portal 4.0.0.
-  # -- Backend URL. Empty string = same URL as frontend (inferred from Ingress)
+  # -- Backend URL. Empty string: relative `/graphql` and `/api`. These only reach the backend when the
+  # nl-portal-backend ingress serves the same host, or when backendProxy is enabled.
   backendUrl: ""
+  backendProxy:
+    # -- Proxy `/graphql` and `/api` from the frontend container to the backend.
+    enabled: false
+    # -- Required when enabled: scheme, host and port of the backend service, no path (e.g. http://nl-portal-backend:80).
+    url: ""

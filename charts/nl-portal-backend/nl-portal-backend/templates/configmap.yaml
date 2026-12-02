@@ -88,6 +88,12 @@ data:
   NLPORTAL_SECURITY_ACTUATOR_AUTHORITIES: {{ . | quote }}
 {{- end }}
 {{- end }}
+{{- with .Values.settings.app.security.headers.contentSecurityPolicy }}
+  NLPORTAL_SECURITY_HEADERS_CONTENTSECURITYPOLICY: {{ . | quote }}
+{{- end }}
+{{- with .Values.settings.app.security.headers.hstsMaxAgeInDays }}
+  NLPORTAL_SECURITY_HEADERS_HSTSMAXAGEINDAYS: {{ . | quote }}
+{{- end }}
 
   CONFIGURATION_PANEL_ENABLED: {{ .Values.settings.app.features.configurationPanel.enabled | quote }}
   CONFIGURATION_PANEL_URI: {{ .Values.settings.app.features.configurationPanel.uri | quote }}
@@ -129,6 +135,9 @@ data:
 {{- end }}
   NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_OPENZAAK_RSIN: {{ required "You must set settings.services.documentenapis.properties.configurations.openzaak.rsin when its url is set" .rsin | quote }}
   NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_OPENZAAK_DOCUMENTTYPEURL: {{ required "You must set settings.services.documentenapis.properties.configurations.openzaak.documentTypeUrl when its url is set" .documentTypeUrl | quote }}
+{{- with .ssl.key.certChain }}
+  NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_OPENZAAK_SSL_KEY_CERTCHAIN: {{ . | quote }}
+{{- end }}
 {{- end }}
 {{- end }}
 {{- with .Values.settings.services.documentenapis.properties.configurations.dummydoc }}
@@ -139,6 +148,9 @@ data:
 {{- end }}
   NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_DUMMYDOC_RSIN: {{ required "You must set settings.services.documentenapis.properties.configurations.dummydoc.rsin when its url is set" .rsin | quote }}
   NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_DUMMYDOC_DOCUMENTTYPEURL: {{ required "You must set settings.services.documentenapis.properties.configurations.dummydoc.documentTypeUrl when its url is set" .documentTypeUrl | quote }}
+{{- with .ssl.key.certChain }}
+  NLPORTAL_CONFIG_DOCUMENTENAPIS_PROPERTIES_CONFIGURATIONS_DUMMYDOC_SSL_KEY_CERTCHAIN: {{ . | quote }}
+{{- end }}
 {{- end }}
 {{- end }}
 
@@ -178,6 +190,9 @@ data:
   NLPORTAL_CONFIG_OPENPRODUCT_PROPERTIES_PRODUCTTYPEAPIURL: {{ .Values.settings.services.openproduct.properties.productTypeApiUrl | quote }}
   NLPORTAL_CONFIG_OPENPRODUCT_PROPERTIES_DMN_CLIENTID: {{ .Values.settings.services.openproduct.properties.dmn.clientId | quote }}
   NLPORTAL_CONFIG_OPENPRODUCT_PROPERTIES_DMN_USERNAME: {{ .Values.settings.services.openproduct.properties.dmn.username | quote }}
+{{- with .Values.settings.services.openproduct.properties.dmn.ssl.key.certChain }}
+  NLPORTAL_CONFIG_OPENPRODUCT_PROPERTIES_DMN_SSL_KEY_CERTCHAIN: {{ . | quote }}
+{{- end }}
 
   # HaalCentraal2
   NLPORTAL_CONFIG_HAALCENTRAAL2_ENABLED: {{ .Values.settings.services.haalcentraal2.enabled | quote }}
@@ -188,6 +203,9 @@ data:
 {{- end }}
 {{- with .Values.settings.services.haalcentraal2.properties.allowedCitiesForBewoning }}
   NLPORTAL_CONFIG_HAALCENTRAAL2_PROPERTIES_ALLOWEDCITIESFORBEWONING: {{ . | quote }}
+{{- end }}
+{{- with .Values.settings.services.haalcentraal2.properties.ssl.key.certChain }}
+  NLPORTAL_CONFIG_HAALCENTRAAL2_PROPERTIES_SSL_KEY_CERTCHAIN: {{ . | quote }}
 {{- end }}
 
   # HaalCentraal HR
@@ -202,6 +220,11 @@ data:
   # Taak
   NLPORTAL_CONFIG_TAAK_ENABLED: {{ .Values.settings.services.taak.enabled | quote }}
   NLPORTAL_CONFIG_TAAK_PROPERTIES_OBJECTTYPEURL: {{ .Values.settings.services.taak.properties.objectTypeUrl | quote }}
+
+  # Form
+{{- with .Values.settings.services.form.properties.formDefinitionObjectTypeUrl }}
+  NLPORTAL_CONFIG_FORM_PROPERTIES_FORMDEFINITIONOBJECTTYPEURL: {{ . | quote }}
+{{- end }}
 
   # Berichten
   NLPORTAL_CONFIG_BERICHTEN_ENABLED: {{ .Values.settings.services.berichten.enabled | quote }}
@@ -224,6 +247,9 @@ data:
 {{- with .Values.settings.services.verificatie.properties.typesNeedVerification }}
   NLPORTAL_CONFIG_VERIFICATIE_PROPERTIES_TYPESNEEDVERIFICATION: {{ . | quote }}
 {{- end }}
+{{- with .Values.settings.services.verificatie.properties.ssl.key.certChain }}
+  NLPORTAL_CONFIG_VERIFICATIE_PROPERTIES_SSL_KEY_CERTCHAIN: {{ . | quote }}
+{{- end }}
 
   # Product
   NLPORTAL_CONFIG_PRODUCT_ENABLED: {{ .Values.settings.services.product.enabled | quote }}
@@ -237,6 +263,9 @@ data:
   NLPORTAL_CONFIG_DMN_PROPERTIES_URL: {{ .Values.settings.services.dmn.properties.url | quote }}
   NLPORTAL_CONFIG_DMN_PROPERTIES_CLIENTID: {{ .Values.settings.services.dmn.properties.clientId | quote }}
   NLPORTAL_CONFIG_DMN_PROPERTIES_USERNAME: {{ .Values.settings.services.dmn.properties.username | quote }}
+{{- with .Values.settings.services.dmn.properties.ssl.key.certChain }}
+  NLPORTAL_CONFIG_DMN_PROPERTIES_SSL_KEY_CERTCHAIN: {{ . | quote }}
+{{- end }}
 
   # Prefill
   NLPORTAL_CONFIG_PREFILL_ENABLED: {{ .Values.settings.services.prefill.enabled | quote }}
@@ -280,6 +309,9 @@ data:
   NLPORTAL_CONFIG_PAYMENT_DIRECT_PROPERTIES_CUSTOMTEMPLATEURL: {{ . | quote }}
 {{- end }}
   NLPORTAL_CONFIG_PAYMENT_DIRECT_PROPERTIES_SHOWRESULTPAGE: {{ .Values.settings.services.payment.direct.properties.showResultPage | quote }}
+{{- with .Values.settings.services.payment.direct.properties.ssl.key.certChain }}
+  NLPORTAL_CONFIG_PAYMENT_DIRECT_PROPERTIES_SSL_KEY_CERTCHAIN: {{ . | quote }}
+{{- end }}
 {{- if not (kindIs "invalid" .Values.settings.services.payment.direct.properties.acceptLegacyAmountRounding) }}
   NLPORTAL_CONFIG_PAYMENT_DIRECT_PROPERTIES_ACCEPTLEGACYAMOUNTROUNDING: {{ .Values.settings.services.payment.direct.properties.acceptLegacyAmountRounding | quote }}
 {{- end }}

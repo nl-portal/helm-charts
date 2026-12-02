@@ -7,7 +7,6 @@ image:
   repository: ghcr.io/nl-portal/configuration-panel-backend
   pullPolicy: IfNotPresent
   # -- Overrides the image tag whose default is the chart appVersion.
-  # -- Overrides the image tag whose default is the chart appVersion.
   tag: ""
 
 imagePullSecrets: []
@@ -158,13 +157,17 @@ settings:
   auth:
     # -- Required: JSON Web Key Set (JWKS) URI for validating tokens
     jwksURI: ""
+    # -- Optional: comma-separated authorities allowed to use the panel. Empty: application default ROLE_CONFIG_PANEL_ADMIN.
+    authorities: ""
+    # -- Optional: SpEL claim expression for the user's roles. Empty: application default ['realm_access']['roles'].
+    authoritiesClaimExpression: ""
 
   database:
     # -- Required: JDBC-style URL to a Postgres database, e.g. jdbc:postgresql://localhost:5432/nl-portal
     url: ""
-    # -- If using extraSecretEnvVars, set via name: DATABASE_USERNAME
+    # -- If using secretEnvVars, set via name: DATABASE_USERNAME
     username: ""
-    # -- If using extraSecretEnvVars, set via name: DATABASE_PASSWORD
+    # -- If using secretEnvVars, set via name: DATABASE_PASSWORD
     password: ""
 
   app:
@@ -175,21 +178,39 @@ settings:
     # -- Used to customise the base path of the spring configuration server. Application base URL is used as the configuration server if not set.
     serverPrefix: "/configuration"
     # -- The token that should be used to authenticate configuration queries. Every NL Portal needs to have this value set for their Spring Cloud Configuration Client.
+    # Required when the chart creates the Secret (no existingSecret or secretEnvVars). If using existingSecret, set via key: CONFIG_SERVER_TOKEN
     serverToken: ""
     # --  Whether to notify NL Portal instances when configuration is changed.
     notifyEnabled: false
     # -- A comma separated list of NL Portal base URLs that should receive a Spring Actuator Restart request if Notify is enabled.
     notifyList: ""
+    notify:
+      # -- Optional: connect timeout for the token request and the NL Portal calls. Empty: application default 5s.
+      connectTimeout: ""
+      # -- Optional: read timeout for the token request and the NL Portal calls. Empty: application default 10s.
+      readTimeout: ""
+      # -- OAuth2 client-credentials client the panel uses to get a token for NL Portal's actuator. Required when notifyEnabled.
+      client:
+        # -- Token endpoint of the identity provider, e.g. https://keycloak.example.com/realms/gzac/protocol/openid-connect/token
+        tokenUri: ""
+        clientId: ""
+        # -- If using existingSecret, set via key: CONFIG_NOTIFY_CLIENT_SECRET
+        clientSecret: ""
+        # -- Optional: comma-separated scopes to request. Empty: no scope parameter.
+        scope: ""
+
+    encryption:
+      # -- Encrypt configuration values in the database and when served to NL Portal.
+      enabled: true
+      # -- Required when encryption is enabled: Base64-encoded 32-byte key (`openssl rand -base64 32`). NL Portal needs the same key.
+      # If using existingSecret, set via key: CONFIG_ENCRYPTION_KEY
+      key: ""
 
     security:
+      # -- Optional: comma-separated property key prefixes the panel reads, writes, deletes and serves.
+      # null: application default nl-portal.config.,nl-portal.frontend. An empty value is refused.
+      allowedKeyPrefixes: null
       cors:
         allowedHeaders: "Authorization, Content-Type, Accept"
         allowedOrigins: "*"
         allowedMethods: "GET, POST, PUT, DELETE"
-      api:
-        # -- Require one of `authorities` on the REST API. Needs Configuration Panel 2.1.0 or newer. When false, any valid token has access.
-        authoritiesEnabled: false
-        # -- Comma separated roles that give access to the REST API when `authoritiesEnabled` is true. Exact match, no prefix. Empty uses the app default `ROLE_ADMIN`.
-        authorities: "ROLE_ADMIN"
-        # -- SpEL expression for the token claim holding the roles, every key quoted. Client roles: `['resource_access']['<client-id>']['roles']`. Several expressions comma separated. Empty uses the app default.
-        jwtAuthoritiesClaimName: "['realm_access']['roles']"

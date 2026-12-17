@@ -1,7 +1,7 @@
 apiVersion: v2
-appVersion: 4.0.0
+appVersion: 4.0.1
 description: Nl Portal backend Helm chart to be used in Kubernetes clusters.
 kubeVersion: ">=1.23.0"
 name: nl-portal-backend
 type: application
-version: 4.0.0
+version: 4.0.1

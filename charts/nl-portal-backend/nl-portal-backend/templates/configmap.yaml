@@ -66,8 +66,11 @@ data:
   CONFIGURATION_PANEL_APPLICATION_NAME: {{ .Values.settings.app.features.configurationPanel.applicationName | quote }}
 
   # Authentication
-  NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_RESOURCEURL: {{ .Values.settings.services.authentication.machtingsdienst.resourceUrl | quote }}
+  {{- with .Values.settings.services.authentication.machtingsdienst.resourceUrl }}
+  NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_RESOURCEURL: {{ . | quote }}
+  {{- end }}
   NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_ALLMACHTIGINGUUID: {{ .Values.settings.services.authentication.machtingsdienst.allMachtigingUuid | quote }}
+  NLPORTAL_AUTHENTICATION_MACHTINGSDIENST_ALLOWUNKNOWNDIENSTEN: {{ .Values.settings.services.authentication.machtingsdienst.allowUnknownDiensten | quote }}
 
   # BesluitenAPI
   NLPORTAL_CONFIG_BESLUITENAPI_ENABLED: {{ .Values.settings.services.besluitenapi.enabled | quote }}

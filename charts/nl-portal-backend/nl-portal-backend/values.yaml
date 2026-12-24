@@ -241,8 +241,11 @@ settings:
   services:
     authentication:
       machtingsdienst:
+        # -- Location of the machtigingsdiensten JSON, e.g. `file:/config/machtigingsdiensten.json`. Left out of the configmap when empty.
         resourceUrl: ""
         allMachtigingUuid: ""
+        # -- `true`: no restriction for a mandate whose diensten are all missing from `resourceUrl` (behaviour before NL Portal 3.1.6 / 4.0.2).
+        allowUnknownDiensten: false
 
     besluitenapi:
       enabled: false

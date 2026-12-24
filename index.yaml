@@ -24,6 +24,28 @@ entries:
     - https://github.com/nl-portal/helm-charts/releases/download/nl-portal-backend-4.0.0/nl-portal-backend-4.0.0.tgz
     version: 4.0.0
   - apiVersion: v2
+    appVersion: 3.1.6
+    created: "2026-12-24T15:44:21.936836419Z"
+    dependencies:
+    - name: postgresql
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - postgresql
+      version: ~12.5.6
+    - name: keycloak
+      repository: oci://registry-1.docker.io/bitnamicharts
+      tags:
+      - keycloak
+      version: ~15.1.2
+    description: Nl Portal backend Helm chart to be used in Kubernetes clusters.
+    digest: ed30bdadf1b1da32c9c924b93c3de3bb07e62d01767e7fcc8ac7d5c905a15ef6
+    kubeVersion: '>=1.23.0'
+    name: nl-portal-backend
+    type: application
+    urls:
+    - https://github.com/nl-portal/helm-charts/releases/download/nl-portal-backend-3.2.4/nl-portal-backend-3.2.4.tgz
+    version: 3.2.4
+  - apiVersion: v2
     appVersion: 3.1.4
     created: "2026-11-25T07:58:01.52133183Z"
     dependencies:
@@ -783,4 +805,4 @@ entries:
     urls:
     - https://github.com/nl-portal/helm-charts/releases/download/nl-portal-frontend-0.1.1/nl-portal-frontend-0.1.1.tgz
     version: 0.1.1
-generated: "2026-12-17T16:17:34.642256105Z"
+generated: "2026-12-24T15:44:21.936993059Z"

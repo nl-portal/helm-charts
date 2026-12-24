@@ -7,6 +7,7 @@ on:
       - 'charts/nl-portal-frontend/**'
     branches:
       - main
+      - release/3.x
 
 concurrency:
    # Chart release cannot be done in parallel with other chart releases, so force sequential release
@@ -41,5 +42,6 @@ jobs:
         uses: helm/chart-releaser-action@v1.7.0
         with:
           charts_dir: charts/nl-portal-frontend
+          mark_as_latest: false
         env:
           CR_TOKEN: "${{ secrets.GITHUB_TOKEN }}"
